@@ -35,7 +35,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-[#d4af37] selection:text-black">
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#d4af37] selection:text-black relative">
 
   <!-- TOP HEADER -->
   <header class="border-b border-[#222222] bg-[#0a0a0a]/95 backdrop-blur-md sticky top-0 z-50">
@@ -50,6 +50,16 @@
       </div>
     </div>
   </header>
+
+  <!-- HELPLINE BANNER (Header ke theek neeche) -->
+  <div class="bg-[#121212] border-b border-[#222222] py-2 px-4 text-center">
+    <a href="https://wa.me/916388367345?text=Hello%20Host,%20I%20need%20help%20with%20The%20Endless%20Grind%20Tournament" 
+       target="_blank" 
+       class="inline-flex items-center gap-2 text-xs text-neutral-300 hover:text-white transition">
+      <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+      <span>Helpline / Support: <strong class="text-[#d4af37] font-mono tracking-wider">+91 6388367345</strong></span>
+    </a>
+  </div>
 
   <!-- MAIN VIEWPORT -->
   <main class="max-w-md mx-auto w-full p-5 flex-1">
@@ -103,7 +113,7 @@
         STEP 2 OF 2
       </span>
       <h2 class="text-xl font-bold font-brand gold-gradient-text tracking-wider mt-3">SCAN & PAY ₹40</h2>
-      <p class="text-xs text-neutral-400 mt-1 mb-4">Pay using any UPI App (FamPay, PhonePe, GPay, Paytm)</p>
+      <p class="text-xs text-neutral-400 mt-1 mb-4">Pay using any UPI App (GPay, PhonePe, Paytm, FamPay)</p>
 
       <!-- QR CONTAINER -->
       <div class="bg-white p-3.5 rounded-2xl inline-block shadow-2xl mx-auto mb-3">
@@ -111,7 +121,7 @@
       </div>
 
       <div class="text-xs text-neutral-400 mb-4">
-        UPI ID: <span class="text-[#d4af37] font-mono font-bold select-all">9695533257@fam</span>
+        UPI ID: <span class="text-[#d4af37] font-mono font-bold select-all">bharatnot574@oksbi</span>
       </div>
 
       <a id="payIntentBtn" href="#" 
@@ -169,13 +179,21 @@
 
       <div class="p-4 bg-[#141414] border border-[#222222] rounded-xl text-left text-xs text-neutral-300 space-y-1">
         <p class="font-bold text-white mb-1"><i class="fa-solid fa-circle-check text-[#d4af37] mr-1"></i> What happens next?</p>
-        <p class="text-neutral-400">1. The host checks the ₹40 transfer in FamPay.</p>
+        <p class="text-neutral-400">1. The host checks the ₹40 transfer in UPI.</p>
         <p class="text-neutral-400">2. Once verified, your slot is locked.</p>
         <p class="text-neutral-400">3. Match credentials are sent to your registered WhatsApp number before room starts.</p>
       </div>
     </div>
 
   </main>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/916388367345?text=Hello%20Host,%20I%20need%20help%20with%20The%20Endless%20Grind%20Tournament" 
+     target="_blank" 
+     title="Need Help? Contact on WhatsApp"
+     class="fixed bottom-5 right-5 z-50 bg-emerald-600 hover:bg-emerald-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-2xl transition transform hover:scale-110 border border-white/20">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
 
   <!-- FOOTER -->
   <footer class="text-center py-4 text-[11px] text-neutral-500 border-t border-[#1a1a1a]">
@@ -185,8 +203,7 @@
   <script>
     // ✅ PROPERLY LINKED GOOGLE APPS SCRIPT URL
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOfVuhFgljznykqe58WfyEB0ZkRzwUM_fF3D_wEArJtfQ0dr7VWqm-hFQBjT2mfCvU/exec";
-
-    const UPI_ID = "9695533257@fam";
+    const UPI_ID = "bharatnot574@oksbi";
     let formData = {};
 
     document.getElementById("regForm").addEventListener("submit", function(e) {
