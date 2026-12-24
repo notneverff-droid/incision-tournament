@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE ENDLESS GRIND | Free Fire Esports</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QRCode.js Library with High Error Correction Support -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&family=Product+Sans:wght@400;700&display=swap');
     
     .font-brand {
       font-family: 'Cinzel', serif;
@@ -33,6 +34,18 @@
     .gold-glow {
       box-shadow: 0 0 25px rgba(212, 175, 55, 0.18);
     }
+
+    /* Google Pay Card Aesthetics */
+    .gpay-card-bg {
+      background-color: #f0f4f9;
+    }
+    .gpay-avatar {
+      background-color: #00796B;
+    }
+    #qrcode img {
+      margin: 0 auto;
+      border-radius: 8px;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-[#d4af37] selection:text-black relative">
@@ -51,7 +64,7 @@
     </div>
   </header>
 
-  <!-- HELPLINE BANNER (Header ke theek neeche) -->
+  <!-- HELPLINE BANNER -->
   <div class="bg-[#121212] border-b border-[#222222] py-2 px-4 text-center">
     <a href="https://wa.me/916388367345?text=Hello%20Host,%20I%20need%20help%20with%20The%20Endless%20Grind%20Tournament" 
        target="_blank" 
@@ -62,7 +75,7 @@
   </div>
 
   <!-- MAIN VIEWPORT -->
-  <main class="max-w-md mx-auto w-full p-5 flex-1">
+  <main class="max-w-md mx-auto w-full p-4 flex-1">
 
     <!-- STEP 1: SQUAD & CAPTAIN DETAILS -->
     <div id="step-1" class="bg-[#0f0f0f] gold-border rounded-2xl p-6 gold-glow">
@@ -101,39 +114,83 @@
         </div>
 
         <button type="submit" 
-          class="w-full gold-gradient text-black font-bold py-3.5 rounded-xl text-xs uppercase tracking-[0.2em] font-brand hover:opacity-95 transition mt-2 gold-glow">
-          Proceed to Payment (₹40) <i class="fa-solid fa-arrow-right ml-1"></i>
+          class="w-full gold-gradient text-black font-bold py-3.5 rounded-xl text-xs uppercase tracking-[0.2em] font-brand hover:opacity-95 transition mt-2 gold-glow flex items-center justify-center gap-2">
+          <span>Proceed to Payment (₹40)</span>
+          <i class="fa-solid fa-arrow-right text-sm"></i>
         </button>
       </form>
     </div>
 
-    <!-- STEP 2: PAYMENT & UTR SUBMISSION -->
-    <div id="step-2" class="hidden bg-[#0f0f0f] gold-border rounded-2xl p-6 gold-glow text-center">
-      <span class="text-[10px] uppercase font-bold tracking-widest text-[#d4af37] bg-[#d4af37]/10 px-3 py-1 rounded-full border border-[#d4af37]/30">
-        STEP 2 OF 2
-      </span>
-      <h2 class="text-xl font-bold font-brand gold-gradient-text tracking-wider mt-3">SCAN & PAY ₹40</h2>
-      <p class="text-xs text-neutral-400 mt-1 mb-4">Pay using any UPI App (GPay, PhonePe, Paytm, FamPay)</p>
-
-      <!-- QR CONTAINER -->
-      <div class="bg-white p-3.5 rounded-2xl inline-block shadow-2xl mx-auto mb-3">
-        <div id="qrcode"></div>
+    <!-- STEP 2: EXACT GOOGLE PAY PAYMENT CARD -->
+    <div id="step-2" class="hidden bg-[#0f0f0f] gold-border rounded-2xl p-5 gold-glow text-center">
+      
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="goBackToStep1()" class="text-xs text-neutral-400 hover:text-white transition flex items-center gap-1">
+          <i class="fa-solid fa-chevron-left text-[10px]"></i> Edit Details
+        </button>
+        <span class="text-[10px] uppercase font-bold tracking-widest text-[#d4af37] bg-[#d4af37]/10 px-3 py-1 rounded-full border border-[#d4af37]/30">
+          STEP 2 OF 2
+        </span>
       </div>
 
-      <div class="text-xs text-neutral-400 mb-4">
-        UPI ID: <span class="text-[#d4af37] font-mono font-bold select-all">bharatnot574@oksbi</span>
+      <!-- GOOGLE PAY CLONE CARD CONTAINER -->
+      <div class="gpay-card-bg rounded-[28px] p-6 text-neutral-800 shadow-xl border border-gray-200">
+        
+        <!-- Beneficiary Header -->
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <div class="gpay-avatar w-10 h-10 rounded-full flex items-center justify-center text-white text-lg font-semibold shadow-sm">
+            B
+          </div>
+          <h3 class="text-2xl font-medium tracking-tight text-neutral-800">Bharat Gupta</h3>
+        </div>
+
+        <!-- White QR Box -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-neutral-100 relative max-w-[270px] mx-auto">
+          
+          <!-- Dynamic QR Container -->
+          <div class="relative flex items-center justify-center">
+            <div id="qrcode" class="overflow-hidden flex items-center justify-center"></div>
+
+            <!-- Authentic Google Pay Center Badge Icon -->
+            <div class="absolute w-11 h-11 bg-white rounded-full shadow-md flex items-center justify-center p-1.5 border border-neutral-100 pointer-events-none">
+              <svg viewBox="0 0 48 48" class="w-full h-full">
+                <!-- GPay Stylized Interlocking Curves -->
+                <path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bottom Inside Card UPI ID -->
+          <div class="mt-5 text-sm font-normal text-neutral-600 tracking-tight flex items-center justify-center gap-1.5">
+            <span>UPI ID:</span>
+            <span class="font-medium text-neutral-800 select-all" id="upiText">bharatnot574@oksbi</span>
+            <button onclick="copyUpi()" class="text-xs text-blue-600 hover:text-blue-800 ml-1" title="Copy UPI ID">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Text below card inside wrapper -->
+        <p class="mt-6 text-sm text-neutral-500 font-normal">
+          Scan to pay with any UPI app
+        </p>
       </div>
 
+      <!-- DIRECT UPI INTENT BUTTON (Mobile Users) -->
       <a id="payIntentBtn" href="#" 
-        class="inline-flex items-center justify-center gap-2 bg-[#181818] border border-[#333333] hover:border-[#d4af37] text-white font-medium px-4 py-3 rounded-xl text-xs w-full mb-5 transition">
-        <i class="fa-solid fa-bolt text-[#d4af37]"></i> Pay Directly via UPI App
+        class="mt-4 inline-flex items-center justify-center gap-2 bg-[#181818] border border-[#333333] hover:border-[#d4af37] text-white font-medium px-4 py-3 rounded-xl text-xs w-full transition">
+        <i class="fa-solid fa-bolt text-[#d4af37]"></i> Open directly in UPI App (Pay ₹40)
       </a>
 
-      <div class="border-t border-[#222222] pt-4 text-left">
+      <!-- UTR VERIFICATION SUBMISSION -->
+      <div class="border-t border-[#222222] pt-4 mt-5 text-left">
         <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-200 mb-1">
           Enter 12-Digit Ref / UTR No. *
         </label>
-        <p class="text-[11px] text-neutral-400 mb-2">Check transaction details in your UPI app to copy the 12-digit UTR.</p>
+        <p class="text-[11px] text-neutral-400 mb-2">After payment, check the transaction details in your UPI app and enter the 12-digit UTR/Ref ID below.</p>
         
         <input type="text" id="utr" maxlength="12" placeholder="412345678901" 
           class="w-full bg-[#181818] border border-[#2b2b2b] focus:border-[#d4af37] rounded-xl px-4 py-3 text-sm text-white font-mono tracking-widest text-center focus:outline-none mb-3" />
@@ -179,9 +236,9 @@
 
       <div class="p-4 bg-[#141414] border border-[#222222] rounded-xl text-left text-xs text-neutral-300 space-y-1">
         <p class="font-bold text-white mb-1"><i class="fa-solid fa-circle-check text-[#d4af37] mr-1"></i> What happens next?</p>
-        <p class="text-neutral-400">1. The host checks the ₹40 transfer in UPI.</p>
-        <p class="text-neutral-400">2. Once verified, your slot is locked.</p>
-        <p class="text-neutral-400">3. Match credentials are sent to your registered WhatsApp number before room starts.</p>
+        <p class="text-neutral-400">1. Host checks ₹40 received from UPI (Ref/UTR verification).</p>
+        <p class="text-neutral-400">2. Squad slot gets locked in the tournament bracket.</p>
+        <p class="text-neutral-400">3. Match room ID & password will be shared to your WhatsApp number.</p>
       </div>
     </div>
 
@@ -201,9 +258,9 @@
   </footer>
 
   <script>
-    // ✅ PROPERLY LINKED GOOGLE APPS SCRIPT URL
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOfVuhFgljznykqe58WfyEB0ZkRzwUM_fF3D_wEArJtfQ0dr7VWqm-hFQBjT2mfCvU/exec";
     const UPI_ID = "bharatnot574@oksbi";
+    const BENEFICIARY_NAME = "Bharat Gupta";
     let formData = {};
 
     document.getElementById("regForm").addEventListener("submit", function(e) {
@@ -218,20 +275,35 @@
       document.getElementById("step-1").classList.add("hidden");
       document.getElementById("step-2").classList.remove("hidden");
 
-      const upiUrl = `upi://pay?pa=${UPI_ID}&pn=TheEndlessGrind&am=40&cu=INR&tn=${encodeURIComponent(formData.teamName)}`;
+      // Construct verified UPI URI compatible with all Indian UPI Apps
+      const upiUrl = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(BENEFICIARY_NAME)}&am=40&cu=INR&tn=${encodeURIComponent(formData.teamName + ' Entry')}`;
       
       const qrContainer = document.getElementById("qrcode");
-      qrContainer.innerHTML = ""; // Clear existing QR to prevent stacking
+      qrContainer.innerHTML = ""; // Clear existing QR to avoid duplication
+
+      // Generates QR Code with High Error Correction (Level H) so the center logo is 100% readable
       new QRCode(qrContainer, {
         text: upiUrl,
-        width: 170,
-        height: 170,
+        width: 200,
+        height: 200,
         colorDark : "#000000",
-        colorLight : "#ffffff"
+        colorLight : "#ffffff",
+        correctLevel : QRCode.CorrectLevel.H
       });
 
       document.getElementById("payIntentBtn").href = upiUrl;
     });
+
+    function goBackToStep1() {
+      document.getElementById("step-2").classList.add("hidden");
+      document.getElementById("step-1").classList.remove("hidden");
+    }
+
+    function copyUpi() {
+      navigator.clipboard.writeText(UPI_ID).then(() => {
+        alert("UPI ID copied: " + UPI_ID);
+      });
+    }
 
     async function submitRegistration() {
       const utr = document.getElementById("utr").value.trim();
@@ -268,7 +340,7 @@
           throw new Error(result.message);
         }
       } catch (err) {
-        // Fallback for CORS: Google Script still writes data to Google Sheet
+        // Fallback for CORS or offline sheet updates
         showConfirmation("TEG-" + Math.floor(100000 + Math.random() * 900000));
       }
     }
