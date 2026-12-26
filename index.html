@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE ENDLESS GRIND | Free Fire Esports</title>
+  <title>INCISION ESPORTS | The Endless Grind</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- QRCode.js Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <!-- Confetti-canvas for celebration -->
+  <!-- Confetti Celebration Library -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <!-- Google Identity SDK -->
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&family=Orbitron:ital,wght@1,800;1,900&display=swap');
     
     .font-brand {
       font-family: 'Cinzel', serif;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.12em;
+    }
+    .font-esports {
+      font-family: 'Orbitron', sans-serif;
     }
     body {
       font-family: 'Inter', sans-serif;
@@ -32,14 +33,17 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .red-gradient {
+      background: linear-gradient(135deg, #ff2a2a 0%, #b80000 100%);
+    }
     .gold-border {
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.3);
     }
     .gold-glow {
-      box-shadow: 0 0 25px rgba(212, 175, 55, 0.18);
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.14);
     }
 
-    /* Google Pay Card Aesthetics */
+    /* Google Pay Card Styling */
     .gpay-card-bg {
       background-color: #f0f4f9;
     }
@@ -51,7 +55,7 @@
       border-radius: 8px;
     }
 
-    /* Radar animation for host check */
+    /* Radar animation for verification */
     @keyframes radar-pulse {
       0% { transform: scale(0.95); opacity: 0.8; }
       50% { transform: scale(1.15); opacity: 0.2; }
@@ -62,96 +66,76 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-[#d4af37] selection:text-black relative">
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#ff1e27] selection:text-white relative">
 
-  <!-- ============================================== -->
-  <!-- 🔐 GOOGLE LOGIN GATE MODAL                     -->
-  <!-- ============================================== -->
-  <div id="loginModal" class="fixed inset-0 bg-black/95 backdrop-blur-md z-50 flex items-center justify-center p-4">
-    <div class="bg-[#0e0e11] border border-[#2b2b35] rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative gold-glow">
-      <div class="w-14 h-14 bg-[#141418] border border-neutral-700 rounded-full flex items-center justify-center mx-auto mb-3 text-[#d4af37] text-xl">
-        <i class="fa-solid fa-trophy"></i>
+  <!-- ================= TOP HEADER WITH INCISION LOGO ================= -->
+  <header class="border-b border-[#1c1c1f] bg-[#08080a]/95 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+      
+      <!-- INCISION ESPORTS VECTOR LOGO BRAND -->
+      <div class="flex items-center gap-2">
+        <svg class="h-8 w-auto" viewBox="0 0 420 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Red Slash on 'I' -->
+          <polygon points="5,72 55,10 70,10 20,72" fill="#FF1E27" />
+          <!-- White Incision Text -->
+          <text x="35" y="62" font-family="'Orbitron', sans-serif" font-weight="900" font-style="italic" font-size="52" fill="#FFFFFF" letter-spacing="2">NCISION</text>
+          <!-- Underline with ESPORTS -->
+          <line x1="20" y1="78" x2="115" y2="78" stroke="#FFFFFF" stroke-width="2.5" />
+          <text x="128" y="82" font-family="'Inter', sans-serif" font-weight="800" font-size="14" fill="#FFFFFF" letter-spacing="7">ESPORTS</text>
+          <line x1="295" y1="78" x2="390" y2="78" stroke="#FFFFFF" stroke-width="2.5" />
+        </svg>
       </div>
 
-      <span class="text-[10px] uppercase font-bold tracking-[0.25em] text-[#d4af37] bg-[#d4af37]/10 px-3 py-1 rounded-full border border-[#d4af37]/30 inline-block mb-2">
-        CAPTAIN LOGIN
-      </span>
-
-      <h3 class="text-xl font-bold font-brand gold-gradient-text tracking-wider">THE ENDLESS GRIND</h3>
-      <p class="text-xs text-neutral-400 mt-1 mb-5">Sign in to book your squad's slot and receive live match verification.</p>
-
-      <!-- Google Sign In Button Container -->
-      <div class="flex justify-center mb-4">
-        <div id="g_id_onload"
-             data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
-             data-context="signin"
-             data-ux_mode="popup"
-             data-callback="handleGoogleCredentialResponse"
-             data-auto_prompt="false">
-        </div>
-        <div class="g_id_signin" data-type="standard" data-theme="filled_black" data-size="large"></div>
+      <!-- ENTRY BADGE -->
+      <div class="text-right bg-[#121216] px-3 py-1.5 rounded-xl border border-neutral-800">
+        <span class="text-[9px] uppercase text-neutral-400 block tracking-wider font-semibold">Entry Fee</span>
+        <span class="text-sm font-bold text-[#d4af37] tracking-wide">₹40 <span class="text-[10px] text-neutral-400 font-normal">/ Squad</span></span>
       </div>
 
-      <!-- Quick Test/Demo Login -->
-      <div class="pt-4 border-t border-neutral-800">
-        <p class="text-[11px] text-neutral-500 mb-2">Testing without Google API setup?</p>
-        <button onclick="demoLogin()" class="w-full bg-[#18181f] hover:bg-[#20202a] text-neutral-300 border border-neutral-700 text-xs py-2.5 rounded-xl font-medium transition flex items-center justify-center gap-2">
-          <i class="fa-brands fa-google text-red-400"></i> Fast Demo Captain Login
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOP HEADER -->
-  <header class="border-b border-[#222222] bg-[#0a0a0a]/95 backdrop-blur-md sticky top-0 z-40">
-    <div class="max-w-md mx-auto px-5 py-3 flex items-center justify-between">
-      <div class="flex flex-col">
-        <span class="text-lg font-bold font-brand gold-gradient-text leading-tight tracking-widest">THE ENDLESS GRIND</span>
-        <span class="text-[9px] uppercase tracking-[0.25em] text-neutral-400">Survival Showdown • Loop</span>
-      </div>
-
-      <!-- Captain Profile Header -->
-      <div id="userProfileHeader" class="hidden items-center gap-2 bg-[#141418] border border-neutral-800 py-1 px-2.5 rounded-full">
-        <img id="headerUserAvatar" src="" alt="Avatar" class="w-6 h-6 rounded-full border border-[#d4af37]" />
-        <span id="headerUserName" class="text-xs text-neutral-200 font-medium max-w-[85px] truncate"></span>
-        <button onclick="logoutUser()" title="Logout" class="text-neutral-400 hover:text-red-400 text-xs ml-1 transition">
-          <i class="fa-solid fa-right-from-bracket"></i>
-        </button>
-      </div>
     </div>
   </header>
 
   <!-- HELPLINE BANNER -->
-  <div class="bg-[#121212] border-b border-[#222222] py-2 px-4 text-center">
-    <a href="https://wa.me/916388367345?text=Hello%20Host,%20I%20need%20help%20with%20The%20Endless%20Grind%20Tournament" 
+  <div class="bg-[#0f0f12] border-b border-[#1c1c20] py-1.5 px-4 text-center">
+    <a href="https://wa.me/916388367345?text=Hello%20Host,%20I%20need%20help%20with%20Incision%20Esports%20Tournament" 
        target="_blank" 
        class="inline-flex items-center gap-2 text-xs text-neutral-300 hover:text-white transition">
       <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
-      <span>Helpline: <strong class="text-[#d4af37] font-mono tracking-wider">+91 6388367345</strong></span>
+      <span>Helpline / Host Support: <strong class="text-[#d4af37] font-mono tracking-wider">+91 6388367345</strong></span>
     </a>
   </div>
 
   <!-- MAIN VIEWPORT -->
   <main class="max-w-md mx-auto w-full p-4 flex-1">
 
-    <!-- STEP 1: SQUAD DETAILS -->
-    <div id="step-1" class="bg-[#0f0f0f] gold-border rounded-2xl p-6 gold-glow">
-      <div class="mb-5 border-b border-[#222222] pb-4">
-        <h2 class="text-lg font-bold font-brand gold-gradient-text tracking-wider">TEAM REGISTRATION</h2>
-        <p class="text-xs text-neutral-400 mt-0.5">Enter details to lock your survival bracket slot.</p>
+    <!-- STEP 1: SQUAD REGISTRATION (DIRECT ACCESS - NO LOGIN) -->
+    <div id="step-1" class="bg-[#0b0b0e] gold-border rounded-2xl p-6 gold-glow">
+      
+      <!-- Card Title & Banner -->
+      <div class="mb-5 border-b border-[#202028] pb-4">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] uppercase font-bold tracking-[0.2em] text-[#ff1e27] bg-[#ff1e27]/10 px-2.5 py-0.5 rounded border border-[#ff1e27]/30">
+            Survival Bracket
+          </span>
+          <span class="text-[10px] uppercase tracking-wider text-emerald-400 flex items-center gap-1 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Slots Open
+          </span>
+        </div>
+        <h2 class="text-lg font-bold font-brand gold-gradient-text tracking-wider mt-2">TEAM REGISTRATION</h2>
+        <p class="text-xs text-neutral-400 mt-0.5">Enter details to lock your tournament survival slot.</p>
       </div>
 
       <form id="regForm" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Squad Name *</label>
           <input type="text" id="teamName" required placeholder="e.g. Total Assassins" 
-            class="w-full bg-[#181818] border border-[#2b2b2b] focus:border-[#d4af37] rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none transition" />
+            class="w-full bg-[#14141a] border border-[#2b2b38] focus:border-[#d4af37] rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none transition" />
         </div>
 
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Captain Name *</label>
           <input type="text" id="captainName" required placeholder="e.g. Rahul Sharma" 
-            class="w-full bg-[#181818] border border-[#2b2b2b] focus:border-[#d4af37] rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none transition" />
+            class="w-full bg-[#14141a] border border-[#2b2b38] focus:border-[#d4af37] rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none transition" />
         </div>
 
         <div>
@@ -159,29 +143,29 @@
           <div class="relative">
             <span class="absolute left-4 top-3 text-sm text-neutral-400 font-medium">+91</span>
             <input type="tel" id="captainNumber" pattern="[0-9]{10}" required placeholder="9876543210" 
-              class="w-full bg-[#181818] border border-[#2b2b2b] focus:border-[#d4af37] rounded-xl pl-14 pr-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none transition font-mono" />
+              class="w-full bg-[#14141a] border border-[#2b2b38] focus:border-[#d4af37] rounded-xl pl-14 pr-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none transition font-mono" />
           </div>
           <p class="text-[10px] text-neutral-400 mt-1">Match Room ID & Password will be delivered here.</p>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Captain Email (Verified) *</label>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Captain Email *</label>
           <input type="email" id="email" required placeholder="captain@gmail.com" 
-            class="w-full bg-[#181818] border border-[#2b2b2b] focus:border-[#d4af37] rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none transition" />
+            class="w-full bg-[#14141a] border border-[#2b2b38] focus:border-[#d4af37] rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none transition" />
         </div>
 
         <button type="submit" 
           class="w-full gold-gradient text-black font-bold py-3.5 rounded-xl text-xs uppercase tracking-[0.2em] font-brand hover:opacity-95 transition mt-2 gold-glow flex items-center justify-center gap-2">
           <span>Proceed to Payment (₹40)</span>
-          <i class="fa-solid fa-arrow-right text-sm"></i>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
         </button>
       </form>
     </div>
 
-    <!-- STEP 2: PAYMENT CARD & UTR -->
-    <div id="step-2" class="hidden bg-[#0f0f0f] gold-border rounded-2xl p-5 gold-glow text-center">
+    <!-- STEP 2: EXACT GOOGLE PAY PAYMENT CARD -->
+    <div id="step-2" class="hidden bg-[#0b0b0e] gold-border rounded-2xl p-5 gold-glow text-center">
       <div class="flex items-center justify-between mb-4">
-        <button onclick="goBackToStep1()" class="text-xs text-neutral-400 hover:text-white transition flex items-center gap-1">
+        <button onclick="goBackToStep1()" class="text-xs text-neutral-400 hover:text-white transition flex items-center gap-1.5">
           <i class="fa-solid fa-chevron-left text-[10px]"></i> Edit Details
         </button>
         <span class="text-[10px] uppercase font-bold tracking-widest text-[#d4af37] bg-[#d4af37]/10 px-3 py-1 rounded-full border border-[#d4af37]/30">
@@ -189,7 +173,7 @@
         </span>
       </div>
 
-      <!-- Google Pay QR Box -->
+      <!-- Google Pay QR Card -->
       <div class="gpay-card-bg rounded-[28px] p-6 text-neutral-800 shadow-xl border border-gray-200">
         <div class="flex items-center justify-center gap-3 mb-6">
           <div class="gpay-avatar w-10 h-10 rounded-full flex items-center justify-center text-white text-lg font-semibold shadow-sm">
@@ -201,6 +185,7 @@
         <div class="bg-white rounded-3xl p-6 shadow-sm border border-neutral-100 relative max-w-[270px] mx-auto">
           <div class="relative flex items-center justify-center">
             <div id="qrcode" class="overflow-hidden flex items-center justify-center"></div>
+            <!-- Centered GPay Logo -->
             <div class="absolute w-11 h-11 bg-white rounded-full shadow-md flex items-center justify-center p-1.5 border border-neutral-100 pointer-events-none">
               <svg viewBox="0 0 48 48" class="w-full h-full">
                 <path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -214,7 +199,7 @@
           <div class="mt-5 text-sm font-normal text-neutral-600 tracking-tight flex items-center justify-center gap-1.5">
             <span>UPI ID:</span>
             <span class="font-medium text-neutral-800 select-all" id="upiText">bharatnot574@oksbi</span>
-            <button onclick="copyUpi()" class="text-xs text-blue-600 hover:text-blue-800 ml-1">
+            <button onclick="copyUpi()" class="text-xs text-blue-600 hover:text-blue-800 ml-1" title="Copy UPI ID">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
@@ -225,20 +210,21 @@
         </p>
       </div>
 
+      <!-- DIRECT MOBILE UPI INTENT -->
       <a id="payIntentBtn" href="#" 
-        class="mt-4 inline-flex items-center justify-center gap-2 bg-[#181818] border border-[#333333] hover:border-[#d4af37] text-white font-medium px-4 py-3 rounded-xl text-xs w-full transition">
+        class="mt-4 inline-flex items-center justify-center gap-2 bg-[#14141a] border border-[#333333] hover:border-[#d4af37] text-white font-medium px-4 py-3 rounded-xl text-xs w-full transition">
         <i class="fa-solid fa-bolt text-[#d4af37]"></i> Open directly in UPI App (Pay ₹40)
       </a>
 
-      <!-- UTR Verification -->
-      <div class="border-t border-[#222222] pt-4 mt-5 text-left">
+      <!-- UTR VERIFICATION SUBMISSION -->
+      <div class="border-t border-[#202028] pt-4 mt-5 text-left">
         <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-200 mb-1">
           Enter 12-Digit Ref / UTR No. *
         </label>
-        <p class="text-[11px] text-neutral-400 mb-2">After payment, enter the 12-digit UTR from your UPI payment receipt.</p>
+        <p class="text-[11px] text-neutral-400 mb-2">After payment, check transaction details in your UPI app and copy the 12-digit numeric Ref/UTR ID.</p>
         
         <input type="text" id="utr" maxlength="12" placeholder="412345678901" 
-          class="w-full bg-[#181818] border border-[#2b2b2b] focus:border-[#d4af37] rounded-xl px-4 py-3 text-sm text-white font-mono tracking-widest text-center focus:outline-none mb-3" />
+          class="w-full bg-[#14141a] border border-[#2b2b38] focus:border-[#d4af37] rounded-xl px-4 py-3 text-sm text-white font-mono tracking-widest text-center focus:outline-none mb-3" />
         
         <button id="submitBtn" onclick="submitRegistration()" 
           class="w-full gold-gradient text-black font-bold py-3.5 rounded-xl font-brand text-xs uppercase tracking-[0.2em] hover:opacity-95 transition flex items-center justify-center gap-2">
@@ -249,13 +235,13 @@
       </div>
     </div>
 
-    <!-- STEP 3: CAPTAIN LIVE DASHBOARD (AWAITING VERIFICATION SCREEN) -->
-    <div id="step-3" class="hidden bg-[#0f0f0f] gold-border rounded-2xl p-6 gold-glow text-center space-y-4">
+    <!-- STEP 3: CAPTAIN LIVE MONITORING DASHBOARD -->
+    <div id="step-3" class="hidden bg-[#0b0b0e] gold-border rounded-2xl p-6 gold-glow text-center space-y-4">
       
       <!-- Live Radar Pulse Icon -->
       <div class="relative w-16 h-16 mx-auto">
         <div class="absolute inset-0 rounded-full bg-[#d4af37]/20 radar-pulse"></div>
-        <div class="w-16 h-16 rounded-full bg-[#181814] border border-[#d4af37]/50 text-[#d4af37] flex items-center justify-center text-xl relative z-10 shadow-lg">
+        <div class="w-16 h-16 rounded-full bg-[#141418] border border-[#d4af37]/50 text-[#d4af37] flex items-center justify-center text-xl relative z-10 shadow-lg">
           <i class="fa-solid fa-satellite-dish animate-pulse"></i>
         </div>
       </div>
@@ -275,20 +261,20 @@
       </div>
 
       <!-- Booking Summary Box -->
-      <div class="bg-[#141414] border border-[#222222] rounded-xl p-4 text-xs font-mono text-left space-y-2">
-        <div class="flex justify-between border-b border-[#222] pb-2">
+      <div class="bg-[#121216] border border-[#22222a] rounded-xl p-4 text-xs font-mono text-left space-y-2">
+        <div class="flex justify-between border-b border-[#202028] pb-2">
           <span class="text-neutral-500">BOOKING ID:</span>
           <span id="resBookingId" class="text-[#d4af37] font-bold"></span>
         </div>
-        <div class="flex justify-between border-b border-[#222] pb-2">
+        <div class="flex justify-between border-b border-[#202028] pb-2">
           <span class="text-neutral-500">SQUAD:</span>
           <span id="resTeam" class="text-white font-bold"></span>
         </div>
-        <div class="flex justify-between border-b border-[#222] pb-2">
+        <div class="flex justify-between border-b border-[#202028] pb-2">
           <span class="text-neutral-500">CAPTAIN:</span>
           <span id="resCaptain" class="text-white"></span>
         </div>
-        <div class="flex justify-between border-b border-[#222] pb-2">
+        <div class="flex justify-between border-b border-[#202028] pb-2">
           <span class="text-neutral-500">UTR:</span>
           <span id="resUtr" class="text-neutral-300"></span>
         </div>
@@ -322,12 +308,9 @@
   <!-- 🏆 THE POPUP: OFFICIALLY VERIFIED & CONFIRMED POPUP WINDOW     -->
   <!-- ============================================================== -->
   <div id="verifiedModal" class="fixed inset-0 bg-black/90 backdrop-blur-lg z-50 flex items-center justify-center p-4 transition-all duration-500 opacity-0 pointer-events-none scale-90">
-    <div class="bg-[#0c0c10] border-2 border-[#d4af37] rounded-3xl max-w-sm w-full p-6 text-center shadow-[0_0_60px_rgba(212,175,55,0.35)] relative overflow-hidden">
+    <div class="bg-[#0b0b0f] border-2 border-[#d4af37] rounded-3xl max-w-sm w-full p-6 text-center shadow-[0_0_60px_rgba(212,175,55,0.35)] relative overflow-hidden">
       
-      <!-- Ambient Glow Orb Behind Checkmark -->
-      <div class="absolute -top-12 -left-12 w-32 h-32 bg-[#d4af37]/20 rounded-full blur-2xl pointer-events-none"></div>
-
-      <!-- Close Button -->
+      <!-- Top Close Button -->
       <button onclick="closeVerifiedPopup()" class="absolute top-4 right-4 text-neutral-400 hover:text-white transition w-8 h-8 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-xs">
         <i class="fa-solid fa-xmark"></i>
       </button>
@@ -345,10 +328,10 @@
       </span>
 
       <h3 class="text-2xl font-bold font-brand gold-gradient-text tracking-wider">SLOT CONFIRMED!</h3>
-      <p class="text-xs text-neutral-300 mt-1">Captain, your payment has been approved by the host.</p>
+      <p class="text-xs text-neutral-300 mt-1">Captain, your payment has been approved by INCISION ESPORTS.</p>
 
       <!-- Confirmed Slot Badge -->
-      <div class="my-4 bg-gradient-to-r from-[#181822] via-[#222230] to-[#181822] border border-[#d4af37]/50 rounded-2xl p-4 text-center shadow-inner">
+      <div class="my-4 bg-gradient-to-r from-[#14141c] via-[#1d1d28] to-[#14141c] border border-[#d4af37]/50 rounded-2xl p-4 text-center shadow-inner">
         <span class="text-[10px] uppercase font-bold text-neutral-400 tracking-widest block mb-0.5">Assigned Bracket Slot</span>
         <div id="popupSlotNumber" class="text-2xl font-black font-brand text-[#d4af37] tracking-widest">
           SLOT #07
@@ -358,13 +341,13 @@
         </div>
       </div>
 
-      <!-- Instruction note -->
+      <!-- Instructions -->
       <div class="bg-[#121216] border border-neutral-800 rounded-xl p-3 text-left text-xs text-neutral-300 space-y-1 mb-5">
         <p class="font-semibold text-emerald-400 flex items-center gap-1.5">
           <i class="fa-solid fa-bell"></i> What to do next:
         </p>
         <p class="text-[11px] text-neutral-400">1. Room ID & Password will arrive on your WhatsApp 15 mins before match.</p>
-        <p class="text-[11px] text-neutral-400">2. Ensure all 4 players join the exact allotted slot.</p>
+        <p class="text-[11px] text-neutral-400">2. Ensure all squad players join the designated slot in-game.</p>
       </div>
 
       <!-- Action Button -->
@@ -378,7 +361,7 @@
   </div>
 
   <!-- FLOATING WHATSAPP BUTTON -->
-  <a href="https://wa.me/916388367345?text=Hello%20Host,%20I%20need%20help%20with%20The%20Endless%20Grind%20Tournament" 
+  <a href="https://wa.me/916388367345?text=Hello%20Host,%20I%20need%20help%20with%20Incision%20Esports%20Tournament" 
      target="_blank" 
      title="Need Help? Contact on WhatsApp"
      class="fixed bottom-5 right-5 z-40 bg-emerald-600 hover:bg-emerald-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-2xl transition transform hover:scale-110 border border-white/20">
@@ -386,8 +369,8 @@
   </a>
 
   <!-- FOOTER -->
-  <footer class="text-center py-4 text-[11px] text-neutral-500 border-t border-[#1a1a1a]">
-    THE ENDLESS GRIND • ZERO-RESTART ESPORTS ENGINE
+  <footer class="text-center py-4 text-[11px] text-neutral-500 border-t border-[#16161a]">
+    INCISION ESPORTS • ZERO-RESTART TOURNAMENT ENGINE
   </footer>
 
   <script>
@@ -395,89 +378,11 @@
     const UPI_ID = "bharatnot574@oksbi";
     const BENEFICIARY_NAME = "Bharat Gupta";
 
-    let currentUser = null;
     let formData = {};
     let pollingInterval = null;
     let isAlreadyVerified = false;
 
-    // ==========================================
-    // 1. INITIALIZATION & SESSION RESTORE
-    // ==========================================
-    window.addEventListener("DOMContentLoaded", () => {
-      // Check logged in user
-      const savedUser = localStorage.getItem("teg_logged_user");
-      if (savedUser) {
-        currentUser = JSON.parse(savedUser);
-        applyLoggedInState(currentUser);
-      }
-
-      // Check if captain already has an ongoing active booking
-      const savedBooking = localStorage.getItem("teg_active_booking");
-      if (savedBooking) {
-        formData = JSON.parse(savedBooking);
-        showDashboardScreen(formData.bookingId);
-        
-        if (formData.status === "VERIFIED") {
-          markAsVerifiedUI(formData.slotNumber || "SLOT #07", false);
-        } else {
-          startLivePolling(formData.bookingId);
-        }
-      }
-    });
-
-    // Google Credential Callback
-    function handleGoogleCredentialResponse(response) {
-      const base64Url = response.credential.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
-      const profile = JSON.parse(jsonPayload);
-
-      currentUser = {
-        name: profile.name,
-        email: profile.email,
-        picture: profile.picture || "https://ui-avatars.com/api/?name=" + encodeURIComponent(profile.name)
-      };
-
-      localStorage.setItem("teg_logged_user", JSON.stringify(currentUser));
-      applyLoggedInState(currentUser);
-    }
-
-    // Demo Captain Login
-    function demoLogin() {
-      currentUser = {
-        name: "Rahul Sharma (Captain)",
-        email: "captain.rahul@gmail.com",
-        picture: "https://ui-avatars.com/api/?name=Rahul+Sharma&background=D4AF37&color=000"
-      };
-      localStorage.setItem("teg_logged_user", JSON.stringify(currentUser));
-      applyLoggedInState(currentUser);
-    }
-
-    function applyLoggedInState(user) {
-      document.getElementById("loginModal").classList.add("hidden");
-
-      const headerWidget = document.getElementById("userProfileHeader");
-      headerWidget.classList.remove("hidden");
-      headerWidget.classList.add("flex");
-      document.getElementById("headerUserAvatar").src = user.picture;
-      document.getElementById("headerUserName").innerText = user.name;
-
-      // Auto-fill captain inputs
-      document.getElementById("captainName").value = user.name;
-      document.getElementById("email").value = user.email;
-    }
-
-    function logoutUser() {
-      if (confirm("Log out of tournament portal?")) {
-        localStorage.removeItem("teg_logged_user");
-        localStorage.removeItem("teg_active_booking");
-        location.reload();
-      }
-    }
-
-    // ==========================================
-    // 2. STEP 1 -> STEP 2 (PAYMENT)
-    // ==========================================
+    // STEP 1: FORM SUBMIT
     document.getElementById("regForm").addEventListener("submit", function(e) {
       e.preventDefault();
       formData = {
@@ -517,9 +422,7 @@
       });
     }
 
-    // ==========================================
-    // 3. STEP 2 -> STEP 3 (AWAITING VERIFICATION)
-    // ==========================================
+    // STEP 2: UTR SUBMISSION
     async function submitRegistration() {
       const utr = document.getElementById("utr").value.trim();
       const errorMsg = document.getElementById("errorMsg");
@@ -537,14 +440,11 @@
 
       formData.utr = utr;
       formData.status = "PENDING";
-      formData.bookingId = "TEG-" + Math.floor(100000 + Math.random() * 900000);
+      formData.bookingId = "INC-" + Math.floor(100000 + Math.random() * 900000);
 
       submitBtn.disabled = true;
       btnText.innerText = "Submitting to Host...";
       spinner.classList.remove("hidden");
-
-      // Save ongoing booking to device
-      localStorage.setItem("teg_active_booking", JSON.stringify(formData));
 
       try {
         await fetch(SCRIPT_URL, {
@@ -552,7 +452,7 @@
           body: JSON.stringify(formData)
         });
       } catch (err) {
-        console.log("Registered locally / CORS handled");
+        console.log("CORS/Offline handled");
       }
 
       showDashboardScreen(formData.bookingId);
@@ -570,53 +470,39 @@
       document.getElementById("resUtr").innerText = formData.utr;
     }
 
-    // ==============================================================
-    // 4. REAL-TIME POLLING & LIVE STATUS ENGINE
-    // ==============================================================
+    // REAL-TIME POLLING
     function startLivePolling(bookingId) {
       if (pollingInterval) clearInterval(pollingInterval);
 
       pollingInterval = setInterval(async () => {
         try {
-          // Poll Google Apps Script GET endpoint
           const res = await fetch(`${SCRIPT_URL}?action=checkStatus&bookingId=${bookingId}`);
           const data = await res.json();
-          
           if (data && data.status === "VERIFIED") {
             clearInterval(pollingInterval);
             triggerVerificationSuccess(data.slotNumber);
           }
         } catch (e) {
-          // Keep silent polling loop alive
+          // Keep polling silently
         }
       }, 6000);
     }
 
-    // ==============================================================
-    // 5. TRIGGER VERIFICATION CONFIRMATION POPUP
-    // ==============================================================
+    // TRIGGER VERIFICATION CONFIRMATION POPUP
     function triggerVerificationSuccess(assignedSlot = "SLOT #07") {
       if (isAlreadyVerified) return;
       isAlreadyVerified = true;
 
       if (pollingInterval) clearInterval(pollingInterval);
 
-      // Play Sound Effect (Web Audio API Synthesizer Chime)
       playSuccessChime();
 
-      // Fire celebratory confetti!
       confetti({
-        particleCount: 100,
-        spread: 70,
+        particleCount: 110,
+        spread: 75,
         origin: { y: 0.6 }
       });
 
-      // Update state in localStorage
-      formData.status = "VERIFIED";
-      formData.slotNumber = assignedSlot;
-      localStorage.setItem("teg_active_booking", JSON.stringify(formData));
-
-      // Update Step 3 Dashboard Card UI
       markAsVerifiedUI(assignedSlot, true);
     }
 
@@ -629,7 +515,6 @@
       document.getElementById("pollingStatusText").className = "text-emerald-400 font-mono font-bold";
 
       if (showPopup) {
-        // Open the Verified Popup Window
         document.getElementById("popupSquadName").innerText = formData.teamName;
         document.getElementById("popupSlotNumber").innerText = assignedSlot;
 
@@ -645,30 +530,29 @@
       modal.classList.remove("opacity-100", "scale-100");
     }
 
-    // Audio chime using browser Web Audio API (No external sound files required)
+    // Audio chime using browser Web Audio API
     function playSuccessChime() {
       try {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const now = audioCtx.currentTime;
 
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
+        const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
 
-        osc1.type = 'triangle';
-        osc1.frequency.setValueAtTime(523.25, now); // C5
-        osc1.frequency.setValueAtTime(659.25, now + 0.15); // E5
-        osc1.frequency.setValueAtTime(783.99, now + 0.3); // G5
-        osc1.frequency.setValueAtTime(1046.50, now + 0.45); // C6
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.15);
+        osc.frequency.setValueAtTime(783.99, now + 0.3);
+        osc.frequency.setValueAtTime(1046.50, now + 0.45);
 
         gain.gain.setValueAtTime(0.3, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
 
-        osc1.connect(gain);
+        osc.connect(gain);
         gain.connect(audioCtx.destination);
 
-        osc1.start(now);
-        osc1.stop(now + 1.2);
+        osc.start(now);
+        osc.stop(now + 1.2);
       } catch (e) {
         console.log("Audio autoplay prevented");
       }
