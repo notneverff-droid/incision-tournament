@@ -33,9 +33,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .red-gradient {
-      background: linear-gradient(135deg, #ff2a2a 0%, #b80000 100%);
-    }
     .gold-border {
       border: 1px solid rgba(212, 175, 55, 0.3);
     }
@@ -55,7 +52,7 @@
       border-radius: 8px;
     }
 
-    /* Radar animation for verification */
+    /* Live radar animation for verification */
     @keyframes radar-pulse {
       0% { transform: scale(0.95); opacity: 0.8; }
       50% { transform: scale(1.15); opacity: 0.2; }
@@ -68,11 +65,11 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-[#ff1e27] selection:text-white relative">
 
-  <!-- ================= TOP HEADER WITH INCISION LOGO ================= -->
+  <!-- ================= TOP HEADER WITH INCISION ESPORTS LOGO ================= -->
   <header class="border-b border-[#1c1c1f] bg-[#08080a]/95 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
       
-      <!-- INCISION ESPORTS VECTOR LOGO BRAND -->
+      <!-- INCISION ESPORTS BRAND LOGO -->
       <div class="flex items-center gap-2">
         <svg class="h-8 w-auto" viewBox="0 0 420 90" fill="none" xmlns="http://www.w3.org/2000/svg">
           <!-- Red Slash on 'I' -->
@@ -108,10 +105,8 @@
   <!-- MAIN VIEWPORT -->
   <main class="max-w-md mx-auto w-full p-4 flex-1">
 
-    <!-- STEP 1: SQUAD REGISTRATION (DIRECT ACCESS - NO LOGIN) -->
+    <!-- STEP 1: SQUAD REGISTRATION (DIRECT ACCESS) -->
     <div id="step-1" class="bg-[#0b0b0e] gold-border rounded-2xl p-6 gold-glow">
-      
-      <!-- Card Title & Banner -->
       <div class="mb-5 border-b border-[#202028] pb-4">
         <div class="flex items-center justify-between">
           <span class="text-[10px] uppercase font-bold tracking-[0.2em] text-[#ff1e27] bg-[#ff1e27]/10 px-2.5 py-0.5 rounded border border-[#ff1e27]/30">
@@ -210,7 +205,7 @@
         </p>
       </div>
 
-      <!-- DIRECT MOBILE UPI INTENT -->
+      <!-- DIRECT MOBILE UPI INTENT BUTTON -->
       <a id="payIntentBtn" href="#" 
         class="mt-4 inline-flex items-center justify-center gap-2 bg-[#14141a] border border-[#333333] hover:border-[#d4af37] text-white font-medium px-4 py-3 rounded-xl text-xs w-full transition">
         <i class="fa-solid fa-bolt text-[#d4af37]"></i> Open directly in UPI App (Pay ₹40)
@@ -235,7 +230,7 @@
       </div>
     </div>
 
-    <!-- STEP 3: CAPTAIN LIVE MONITORING DASHBOARD -->
+    <!-- STEP 3: CAPTAIN LIVE MONITORING DASHBOARD (NO TESTING BUTTONS) -->
     <div id="step-3" class="hidden bg-[#0b0b0e] gold-border rounded-2xl p-6 gold-glow text-center space-y-4">
       
       <!-- Live Radar Pulse Icon -->
@@ -286,18 +281,14 @@
         </div>
       </div>
 
-      <!-- Testing Host Simulator Controls -->
-      <div class="p-3 bg-[#111116] border border-dashed border-[#d4af37]/40 rounded-xl text-left space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold text-[#d4af37] uppercase tracking-wider">
-            <i class="fa-solid fa-flask text-xs mr-1"></i> Testing Simulator
-          </span>
-          <span class="text-[9px] text-neutral-400">Host Dashboard Demo</span>
-        </div>
-        <p class="text-[10px] text-neutral-400 leading-tight">Click below to simulate what happens when the tournament host approves your entry.</p>
-        <button onclick="triggerVerificationSuccess()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-lg text-xs uppercase tracking-wider transition shadow flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-check-double"></i> ⚡ Host Simulator: Approve Slot Now
-        </button>
+      <!-- What happens next guideline card -->
+      <div class="p-3 bg-[#121216] border border-neutral-800 rounded-xl text-left text-xs text-neutral-300 space-y-1">
+        <p class="font-bold text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-clock text-[#d4af37]"></i> Verification Process:
+        </p>
+        <p class="text-[11px] text-neutral-400">1. Host checks the ₹40 received in UPI against your UTR.</p>
+        <p class="text-[11px] text-neutral-400">2. Once verified, this screen will update automatically.</p>
+        <p class="text-[11px] text-neutral-400">3. Match credentials will be sent to your WhatsApp number.</p>
       </div>
 
     </div>
@@ -470,7 +461,7 @@
       document.getElementById("resUtr").innerText = formData.utr;
     }
 
-    // REAL-TIME POLLING
+    // REAL-TIME BACKGROUND POLLING (Checks host approval every 5 seconds)
     function startLivePolling(bookingId) {
       if (pollingInterval) clearInterval(pollingInterval);
 
@@ -480,15 +471,15 @@
           const data = await res.json();
           if (data && data.status === "VERIFIED") {
             clearInterval(pollingInterval);
-            triggerVerificationSuccess(data.slotNumber);
+            triggerVerificationSuccess(data.slotNumber || "SLOT #07");
           }
         } catch (e) {
           // Keep polling silently
         }
-      }, 6000);
+      }, 5000);
     }
 
-    // TRIGGER VERIFICATION CONFIRMATION POPUP
+    // TRIGGER VERIFICATION CONFIRMATION POPUP (Activated upon genuine host verification)
     function triggerVerificationSuccess(assignedSlot = "SLOT #07") {
       if (isAlreadyVerified) return;
       isAlreadyVerified = true;
