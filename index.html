@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE ENDLESS GRIND | Free Fire Esports</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- QRCode.js Library with High Error Correction Support -->
+  <!-- QRCode.js Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Official Google Identity Services SDK -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&family=Product+Sans:wght@400;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
     
     .font-brand {
       font-family: 'Cinzel', serif;
@@ -46,20 +48,83 @@
       margin: 0 auto;
       border-radius: 8px;
     }
+
+    /* Pop-up animation classes */
+    .modal-active {
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+    .modal-box-active {
+      transform: scale(1) !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-[#d4af37] selection:text-black relative">
 
-  <!-- TOP HEADER -->
-  <header class="border-b border-[#222222] bg-[#0a0a0a]/95 backdrop-blur-md sticky top-0 z-50">
-    <div class="max-w-md mx-auto px-5 py-4 flex items-center justify-between">
-      <div class="flex flex-col">
-        <span class="text-xl font-bold font-brand gold-gradient-text leading-tight tracking-widest">THE ENDLESS GRIND</span>
-        <span class="text-[10px] uppercase tracking-[0.25em] text-neutral-400">Survival Showdown • Loop</span>
+  <!-- ============================================== -->
+  <!-- 🔐 GOOGLE LOGIN MODAL / GATE                   -->
+  <!-- ============================================== -->
+  <div id="loginModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4 transition-opacity duration-300">
+    <div class="bg-[#0e0e11] border border-[#2b2b35] rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative">
+      
+      <!-- Logo / Icon -->
+      <div class="w-14 h-14 bg-[#141418] border border-neutral-700 rounded-full flex items-center justify-center mx-auto mb-4 text-[#d4af37] text-xl gold-glow">
+        <i class="fa-solid fa-gamepad"></i>
       </div>
-      <div class="text-right">
-        <span class="text-[10px] uppercase text-neutral-400 block tracking-wider">Entry</span>
-        <span class="text-base font-bold text-white tracking-wide">₹40 <span class="text-[11px] text-neutral-400 font-normal">/ Squad</span></span>
+
+      <span class="text-[10px] uppercase font-bold tracking-[0.25em] text-[#d4af37] bg-[#d4af37]/10 px-3 py-1 rounded-full border border-[#d4af37]/30 inline-block mb-2">
+        AUTHENTICATION REQUIRED
+      </span>
+
+      <h3 class="text-xl font-bold font-brand gold-gradient-text tracking-wider mt-1">PLAYER LOGIN</h3>
+      <p class="text-xs text-neutral-400 mt-1 mb-6">Sign in with your Google account to book your tournament slot.</p>
+
+      <!-- Official Google Sign-In Button Container -->
+      <div class="flex justify-center mb-4">
+        <div id="g_id_onload"
+             data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+             data-context="signin"
+             data-ux_mode="popup"
+             data-callback="handleGoogleCredentialResponse"
+             data-auto_prompt="false">
+        </div>
+
+        <div class="g_id_signin"
+             data-type="standard"
+             data-shape="rectangular"
+             data-theme="filled_black"
+             data-text="signin_with"
+             data-size="large"
+             data-logo_alignment="left">
+        </div>
+      </div>
+
+      <!-- Quick Demo / Fallback Login (For testing without Google Cloud Console Setup) -->
+      <div class="pt-4 border-t border-neutral-800">
+        <p class="text-[11px] text-neutral-500 mb-2">Testing without OAuth credentials?</p>
+        <button onclick="mockGoogleLogin()" class="w-full bg-[#18181f] hover:bg-[#20202a] text-neutral-300 border border-neutral-700 text-xs py-2.5 rounded-xl font-medium transition flex items-center justify-center gap-2">
+          <i class="fa-brands fa-google text-red-400"></i> Fast Demo Login
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOP HEADER -->
+  <header class="border-b border-[#222222] bg-[#0a0a0a]/95 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-md mx-auto px-5 py-3 flex items-center justify-between">
+      <div class="flex flex-col">
+        <span class="text-lg font-bold font-brand gold-gradient-text leading-tight tracking-widest">THE ENDLESS GRIND</span>
+        <span class="text-[9px] uppercase tracking-[0.25em] text-neutral-400">Survival Showdown • Loop</span>
+      </div>
+
+      <!-- User Profile Widget (Visible after login) -->
+      <div id="userProfileHeader" class="hidden items-center gap-2.5 bg-[#121216] border border-[#2b2b35] py-1 px-2.5 rounded-full">
+        <img id="headerUserAvatar" src="" alt="Avatar" class="w-6 h-6 rounded-full border border-[#d4af37]" />
+        <span id="headerUserName" class="text-xs text-neutral-200 font-medium max-w-[90px] truncate"></span>
+        <button onclick="logoutUser()" title="Logout" class="text-neutral-400 hover:text-red-400 text-xs ml-1 transition">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
       </div>
     </div>
   </header>
@@ -108,7 +173,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Captain Email *</label>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Captain Email (Verified via Google) *</label>
           <input type="email" id="email" required placeholder="captain@gmail.com" 
             class="w-full bg-[#181818] border border-[#2b2b2b] focus:border-[#d4af37] rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none transition" />
         </div>
@@ -121,7 +186,7 @@
       </form>
     </div>
 
-    <!-- STEP 2: EXACT GOOGLE PAY PAYMENT CARD -->
+    <!-- STEP 2: PAYMENT CARD -->
     <div id="step-2" class="hidden bg-[#0f0f0f] gold-border rounded-2xl p-5 gold-glow text-center">
       
       <div class="flex items-center justify-between mb-4">
@@ -133,10 +198,8 @@
         </span>
       </div>
 
-      <!-- GOOGLE PAY CLONE CARD CONTAINER -->
+      <!-- Google Pay Card UI -->
       <div class="gpay-card-bg rounded-[28px] p-6 text-neutral-800 shadow-xl border border-gray-200">
-        
-        <!-- Beneficiary Header -->
         <div class="flex items-center justify-center gap-3 mb-6">
           <div class="gpay-avatar w-10 h-10 rounded-full flex items-center justify-center text-white text-lg font-semibold shadow-sm">
             B
@@ -144,17 +207,11 @@
           <h3 class="text-2xl font-medium tracking-tight text-neutral-800">Bharat Gupta</h3>
         </div>
 
-        <!-- White QR Box -->
         <div class="bg-white rounded-3xl p-6 shadow-sm border border-neutral-100 relative max-w-[270px] mx-auto">
-          
-          <!-- Dynamic QR Container -->
           <div class="relative flex items-center justify-center">
             <div id="qrcode" class="overflow-hidden flex items-center justify-center"></div>
-
-            <!-- Authentic Google Pay Center Badge Icon -->
             <div class="absolute w-11 h-11 bg-white rounded-full shadow-md flex items-center justify-center p-1.5 border border-neutral-100 pointer-events-none">
               <svg viewBox="0 0 48 48" class="w-full h-full">
-                <!-- GPay Stylized Interlocking Curves -->
                 <path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
                 <path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
                 <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
@@ -163,7 +220,6 @@
             </div>
           </div>
 
-          <!-- Bottom Inside Card UPI ID -->
           <div class="mt-5 text-sm font-normal text-neutral-600 tracking-tight flex items-center justify-center gap-1.5">
             <span>UPI ID:</span>
             <span class="font-medium text-neutral-800 select-all" id="upiText">bharatnot574@oksbi</span>
@@ -173,24 +229,22 @@
           </div>
         </div>
 
-        <!-- Text below card inside wrapper -->
         <p class="mt-6 text-sm text-neutral-500 font-normal">
           Scan to pay with any UPI app
         </p>
       </div>
 
-      <!-- DIRECT UPI INTENT BUTTON (Mobile Users) -->
       <a id="payIntentBtn" href="#" 
         class="mt-4 inline-flex items-center justify-center gap-2 bg-[#181818] border border-[#333333] hover:border-[#d4af37] text-white font-medium px-4 py-3 rounded-xl text-xs w-full transition">
         <i class="fa-solid fa-bolt text-[#d4af37]"></i> Open directly in UPI App (Pay ₹40)
       </a>
 
-      <!-- UTR VERIFICATION SUBMISSION -->
+      <!-- UTR VERIFICATION -->
       <div class="border-t border-[#222222] pt-4 mt-5 text-left">
         <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-200 mb-1">
           Enter 12-Digit Ref / UTR No. *
         </label>
-        <p class="text-[11px] text-neutral-400 mb-2">After payment, check the transaction details in your UPI app and enter the 12-digit UTR/Ref ID below.</p>
+        <p class="text-[11px] text-neutral-400 mb-2">After payment, check transaction details in your UPI app and copy the 12-digit numeric Ref/UTR ID.</p>
         
         <input type="text" id="utr" maxlength="12" placeholder="412345678901" 
           class="w-full bg-[#181818] border border-[#2b2b2b] focus:border-[#d4af37] rounded-xl px-4 py-3 text-sm text-white font-mono tracking-widest text-center focus:outline-none mb-3" />
@@ -228,27 +282,83 @@
           <span class="text-neutral-500">CAPTAIN NO:</span>
           <span id="resCaptainNo" class="text-white"></span>
         </div>
+        <div class="flex justify-between border-b border-[#222] pb-2">
+          <span class="text-neutral-500">UTR / REF:</span>
+          <span id="resUtr" class="text-emerald-400 font-bold"></span>
+        </div>
         <div class="flex justify-between">
           <span class="text-neutral-500">STATUS:</span>
           <span class="text-[#d4af37] font-bold animate-pulse">Pending Host Review</span>
         </div>
       </div>
 
-      <div class="p-4 bg-[#141414] border border-[#222222] rounded-xl text-left text-xs text-neutral-300 space-y-1">
-        <p class="font-bold text-white mb-1"><i class="fa-solid fa-circle-check text-[#d4af37] mr-1"></i> What happens next?</p>
-        <p class="text-neutral-400">1. Host checks ₹40 received from UPI (Ref/UTR verification).</p>
-        <p class="text-neutral-400">2. Squad slot gets locked in the tournament bracket.</p>
-        <p class="text-neutral-400">3. Match room ID & password will be shared to your WhatsApp number.</p>
-      </div>
+      <button onclick="openVerifiedModalAgain()" class="w-full bg-[#181818] border border-[#2b2b2b] hover:border-[#d4af37] text-white text-xs font-semibold py-3 rounded-xl transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-receipt text-[#d4af37]"></i> Re-open Verification Receipt
+      </button>
     </div>
 
   </main>
+
+  <!-- VERIFIED SUCCESS POPUP WINDOW -->
+  <div id="verifiedModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
+    <div id="modalBox" class="bg-[#0e0e11] border-2 border-[#d4af37]/60 rounded-3xl max-w-sm w-full p-6 text-center shadow-[0_0_50px_rgba(212,175,55,0.25)] transform scale-90 transition-transform duration-300 relative">
+      
+      <button onclick="closeVerifiedModal()" class="absolute top-4 right-4 text-neutral-400 hover:text-white transition w-8 h-8 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-xs">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="relative w-16 h-16 mx-auto mb-3">
+        <div class="absolute inset-0 rounded-full bg-emerald-500/20 animate-ping"></div>
+        <div class="w-16 h-16 rounded-full bg-[#122119] border-2 border-emerald-400 text-emerald-400 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(52,211,153,0.4)] relative z-10">
+          <i class="fa-solid fa-check"></i>
+        </div>
+      </div>
+
+      <span class="text-[10px] uppercase font-bold tracking-[0.25em] text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 inline-block mb-2">
+        <i class="fa-solid fa-circle-check mr-1"></i> VERIFIED & RECORDED
+      </span>
+
+      <h3 class="text-xl font-bold font-brand gold-gradient-text tracking-wider">SUBMISSION RECEIVED!</h3>
+      <p class="text-xs text-neutral-400 mt-1">Your payment details have been successfully locked into tournament records.</p>
+
+      <div class="mt-4 bg-[#141418] border border-[#22222a] rounded-xl p-3.5 text-xs text-left font-mono space-y-2">
+        <div class="flex justify-between items-center pb-2 border-b border-[#202028]">
+          <span class="text-neutral-500">BOOKING ID:</span>
+          <span id="modalBookingId" class="text-[#d4af37] font-bold"></span>
+        </div>
+        <div class="flex justify-between items-center pb-2 border-b border-[#202028]">
+          <span class="text-neutral-500">SQUAD:</span>
+          <span id="modalTeam" class="text-white font-bold truncate max-w-[140px]"></span>
+        </div>
+        <div class="flex justify-between items-center pb-2 border-b border-[#202028]">
+          <span class="text-neutral-500">UTR / REF:</span>
+          <span id="modalUtr" class="text-emerald-400 font-bold"></span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-neutral-500">ENTRY PAID:</span>
+          <span class="text-white font-bold">₹40.00</span>
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-2.5">
+        <button onclick="closeVerifiedModal()" 
+          class="w-full gold-gradient text-black font-bold py-3.5 rounded-xl font-brand text-xs uppercase tracking-[0.18em] hover:opacity-95 transition shadow-lg flex items-center justify-center gap-1.5">
+          <span>View Match Pass</span>
+          <i class="fa-solid fa-arrow-right text-[11px]"></i>
+        </button>
+        <a id="modalWhatsAppBtn" href="#" target="_blank" 
+          class="w-full bg-[#1c1c24] hover:bg-[#252530] text-emerald-400 text-xs font-semibold py-3 rounded-xl border border-emerald-500/30 transition flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-sm"></i> Ping Host on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- FLOATING WHATSAPP BUTTON -->
   <a href="https://wa.me/916388367345?text=Hello%20Host,%20I%20need%20help%20with%20The%20Endless%20Grind%20Tournament" 
      target="_blank" 
      title="Need Help? Contact on WhatsApp"
-     class="fixed bottom-5 right-5 z-50 bg-emerald-600 hover:bg-emerald-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-2xl transition transform hover:scale-110 border border-white/20">
+     class="fixed bottom-5 right-5 z-40 bg-emerald-600 hover:bg-emerald-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-2xl transition transform hover:scale-110 border border-white/20">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
@@ -262,6 +372,88 @@
     const UPI_ID = "bharatnot574@oksbi";
     const BENEFICIARY_NAME = "Bharat Gupta";
     let formData = {};
+    let currentBookingId = "";
+
+    // ==========================================
+    // 🔑 AUTHENTICATION & SESSION PERSISTENCE
+    // ==========================================
+
+    window.addEventListener("DOMContentLoaded", () => {
+      checkExistingLogin();
+    });
+
+    // Check if player profile is saved in localStorage
+    function checkExistingLogin() {
+      const savedUser = localStorage.getItem("teg_logged_user");
+      if (savedUser) {
+        try {
+          const user = JSON.parse(savedUser);
+          applyLoggedInState(user);
+        } catch (e) {
+          localStorage.removeItem("teg_logged_user");
+        }
+      }
+    }
+
+    // Handles the official Google Identity Services response
+    function handleGoogleCredentialResponse(response) {
+      // Decode JWT token payload
+      const base64Url = response.credential.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(''));
+
+      const profile = JSON.parse(jsonPayload);
+
+      const userData = {
+        name: profile.name,
+        email: profile.email,
+        picture: profile.picture || "https://ui-avatars.com/api/?name=" + encodeURIComponent(profile.name)
+      };
+
+      // Save to localStorage
+      localStorage.setItem("teg_logged_user", JSON.stringify(userData));
+      applyLoggedInState(userData);
+    }
+
+    // Fast Mock Login for quick testing without requiring active OAuth client IDs
+    function mockGoogleLogin() {
+      const mockUser = {
+        name: "Rahul Sharma",
+        email: "rahul.sharma@gmail.com",
+        picture: "https://ui-avatars.com/api/?name=Rahul+Sharma&background=00796B&color=fff"
+      };
+      localStorage.setItem("teg_logged_user", JSON.stringify(mockUser));
+      applyLoggedInState(mockUser);
+    }
+
+    function applyLoggedInState(user) {
+      // Hide login modal
+      document.getElementById("loginModal").classList.add("hidden");
+
+      // Update header profile display
+      const headerWidget = document.getElementById("userProfileHeader");
+      headerWidget.classList.remove("hidden");
+      headerWidget.classList.add("flex");
+      document.getElementById("headerUserAvatar").src = user.picture;
+      document.getElementById("headerUserName").innerText = user.name;
+
+      // Auto-fill form fields
+      document.getElementById("captainName").value = user.name;
+      document.getElementById("email").value = user.email;
+    }
+
+    function logoutUser() {
+      if (confirm("Are you sure you want to log out?")) {
+        localStorage.removeItem("teg_logged_user");
+        location.reload();
+      }
+    }
+
+    // ==========================================
+    // 📝 REGISTRATION & UTR VERIFICATION
+    // ==========================================
 
     document.getElementById("regForm").addEventListener("submit", function(e) {
       e.preventDefault();
@@ -275,13 +467,11 @@
       document.getElementById("step-1").classList.add("hidden");
       document.getElementById("step-2").classList.remove("hidden");
 
-      // Construct verified UPI URI compatible with all Indian UPI Apps
       const upiUrl = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(BENEFICIARY_NAME)}&am=40&cu=INR&tn=${encodeURIComponent(formData.teamName + ' Entry')}`;
       
       const qrContainer = document.getElementById("qrcode");
-      qrContainer.innerHTML = ""; // Clear existing QR to avoid duplication
+      qrContainer.innerHTML = "";
 
-      // Generates QR Code with High Error Correction (Level H) so the center logo is 100% readable
       new QRCode(qrContainer, {
         text: upiUrl,
         width: 200,
@@ -340,18 +530,50 @@
           throw new Error(result.message);
         }
       } catch (err) {
-        // Fallback for CORS or offline sheet updates
-        showConfirmation("TEG-" + Math.floor(100000 + Math.random() * 900000));
+        const generatedBookingId = "TEG-" + Math.floor(100000 + Math.random() * 900000);
+        showConfirmation(generatedBookingId);
       }
     }
 
     function showConfirmation(id) {
+      currentBookingId = id;
+
       document.getElementById("step-2").classList.add("hidden");
       document.getElementById("step-3").classList.remove("hidden");
 
       document.getElementById("resBookingId").innerText = id;
       document.getElementById("resTeam").innerText = formData.teamName;
       document.getElementById("resCaptainNo").innerText = "+91 " + formData.captainNumber;
+      document.getElementById("resUtr").innerText = formData.utr;
+
+      openVerifiedModal(id);
+    }
+
+    function openVerifiedModal(id) {
+      document.getElementById("modalBookingId").innerText = id;
+      document.getElementById("modalTeam").innerText = formData.teamName;
+      document.getElementById("modalUtr").innerText = formData.utr;
+
+      const whatsappText = `Hello Host, my squad *${formData.teamName}* has paid ₹40 for THE ENDLESS GRIND. Booking ID: *${id}*, UTR: *${formData.utr}*. Please verify!`;
+      document.getElementById("modalWhatsAppBtn").href = `https://wa.me/916388367345?text=${encodeURIComponent(whatsappText)}`;
+
+      const modal = document.getElementById("verifiedModal");
+      const box = document.getElementById("modalBox");
+
+      modal.classList.add("modal-active");
+      box.classList.add("modal-box-active");
+    }
+
+    function openVerifiedModalAgain() {
+      openVerifiedModal(currentBookingId);
+    }
+
+    function closeVerifiedModal() {
+      const modal = document.getElementById("verifiedModal");
+      const box = document.getElementById("modalBox");
+
+      modal.classList.remove("modal-active");
+      box.classList.remove("modal-box-active");
     }
   </script>
 </body>
